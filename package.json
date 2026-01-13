@@ -1,39 +1,29 @@
 {
-  "name": "cargo",
-  "version": "0.1.0",
+  "name": "cargo-platform",
+  "version": "1.0.0",
   "private": true,
-  "dependencies": {
-    "@testing-library/dom": "^10.4.1",
-    "@testing-library/jest-dom": "^6.9.1",
-    "@testing-library/react": "^16.3.1",
-    "@testing-library/user-event": "^13.5.0",
-    "react": "^19.2.3",
-    "react-dom": "^19.2.3",
-    "react-scripts": "5.0.1",
-    "web-vitals": "^2.1.4"
-  },
+  "packageManager": "pnpm@8.15.0",
   "scripts": {
-    "start": "react-scripts start",
-    "build": "react-scripts build",
-    "test": "react-scripts test",
-    "eject": "react-scripts eject"
+    "dev": "turbo run dev",
+    "build": "turbo run build",
+    "lint": "turbo run lint",
+    "test": "turbo run test",
+    "dev:backend": "pnpm --filter @cargo/backend dev",
+    "dev:frontend": "pnpm --filter @cargo/frontend dev",
+    "db:generate": "pnpm --filter @cargo/backend db:generate",
+    "db:push": "pnpm --filter @cargo/backend db:push",
+    "db:migrate": "pnpm --filter @cargo/backend db:migrate",
+    "db:studio": "pnpm --filter @cargo/backend db:studio",
+    "db:seed": "pnpm --filter @cargo/backend db:seed",
+    "clean": "turbo run clean && rm -rf node_modules"
   },
-  "eslintConfig": {
-    "extends": [
-      "react-app",
-      "react-app/jest"
-    ]
+  "devDependencies": {
+    "@types/node": "^20.11.0",
+    "turbo": "^2.0.0",
+    "typescript": "^5.3.0"
   },
-  "browserslist": {
-    "production": [
-      ">0.2%",
-      "not dead",
-      "not op_mini all"
-    ],
-    "development": [
-      "last 1 chrome version",
-      "last 1 firefox version",
-      "last 1 safari version"
-    ]
+  "engines": {
+    "node": ">=18.0.0",
+    "pnpm": ">=8.0.0"
   }
 }
