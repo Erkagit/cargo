@@ -1,0 +1,166 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+// ==========================================
+// USER MODEL
+// ==========================================
+model User {
+  id        String   @id @default(cuid())
+  email     String   @unique
+  password  String
+  phone     String?
+  firstName String   @map("first_name")
+  lastName  String   @map("last_name")
+  role      UserRole @default(USER)
+  isActive  Boolean  @default(true) @map("is_active")
+  createdAt DateTime @default(now()) @map("created_at")
+  updatedAt DateTime @updatedAt @map("updated_at")
+
+  packages Package[]
+
+  @@map("users")
+}
+
+enum UserRole {
+  USER
+  ADMIN
+  SUPER_ADMIN
+}
+
+// ==========================================
+// PACKAGE MODEL
+// ==========================================
+model Package {
+  id                     String          @id @default(cuid())
+  userId                 String          @map("user_id")
+  externalTrackingNumber String          @map("external_tracking_number")
+  courier                CourierProvider
+  description            String?
+  weight                 Float?
+  status                 PackageStatus   @default(CREATED)
+  warehouseReceivedAt    DateTime?       @map("warehouse_received_at")
+  masterShipmentId       String?         @map("master_shipment_id")
+  createdAt              DateTime        @default(now()) @map("created_at")
+  updatedAt              DateTime        @updatedAt @map("updated_at")
+
+  user           User            @relation(fields: [userId], references: [id], onDelete: Cascade)
+  masterShipment MasterShipment? @relation(fields: [masterShipmentId], references: [id], onDelete: SetNull)
+  trackingLogs   TrackingLog[]
+
+  @@index([userId])
+  @@index([externalTrackingNumber])
+  @@index([masterShipmentId])
+  @@index([status])
+  @@map("packages")
+}
+
+enum PackageStatus {
+  CREATED
+  SELLER_SHIPPED
+  IN_CHINA_TRANSIT
+  WAREHOUSE_RECEIVED
+  LOADED_ON_TRUCK
+  IN_INTERNATIONAL_TRANSIT
+  AT_BORDER
+  CUSTOMS_CLEARING
+  ARRIVED_MONGOLIA
+  READY_FOR_PICKUP
+  DELIVERED
+}
+
+enum CourierProvider {
+  SF_EXPRESS
+  ZTO
+  YTO
+  YUNDA
+  STO
+  EMS
+  JD_LOGISTICS
+  CAINIAO
+  OTHER
+}
+
+// ==========================================
+// MASTER SHIPMENT MODEL
+// ==========================================
+model MasterShipment {
+  id                 String               @id @default(cuid())
+  truckCode          String               @unique @map("truck_code")
+  route              ShippingRoute
+  status             MasterShipmentStatus @default(CREATED)
+  driverName         String?              @map("driver_name")
+  driverPhone        String?              @map("driver_phone")
+  estimatedDeparture DateTime?            @map("estimated_departure")
+  departedAt         DateTime?            @map("departed_at")
+  estimatedArrival   DateTime?            @map("estimated_arrival")
+  arrivedAt          DateTime?            @map("arrived_at")
+  notes              String?
+  createdAt          DateTime             @default(now()) @map("created_at")
+  updatedAt          DateTime             @updatedAt @map("updated_at")
+
+  packages     Package[]
+  trackingLogs TrackingLog[]
+
+  @@index([status])
+  @@index([truckCode])
+  @@map("master_shipments")
+}
+
+enum MasterShipmentStatus {
+  CREATED
+  LOADING
+  LOADED
+  DEPARTED
+  AT_BORDER
+  CUSTOMS_CLEARING
+  IN_TRANSIT
+  ARRIVED
+  UNLOADING
+  UNLOADED
+}
+
+enum ShippingRoute {
+  GUANGZHOU_ULAANBAATAR
+  SHENZHEN_ULAANBAATAR
+  SHANGHAI_ULAANBAATAR
+  BEIJING_ULAANBAATAR
+  ERENHOT_ZAMYN_UUD
+}
+
+// ==========================================
+// TRACKING LOG MODEL
+// ==========================================
+model TrackingLog {
+  id               String     @id @default(cuid())
+  entityType       EntityType @map("entity_type")
+  entityId         String     @map("entity_id")
+  status           String
+  description      String?
+  location         String?
+  metadata         Json?
+  createdBy        String?    @map("created_by")
+  timestamp        DateTime   @default(now())
+  createdAt        DateTime   @default(now()) @map("created_at")
+
+  // Separate foreign keys for polymorphic relation
+  packageId        String?    @map("package_id")
+  masterShipmentId String?    @map("master_shipment_id")
+  
+  package          Package?        @relation(fields: [packageId], references: [id], onDelete: Cascade)
+  masterShipment   MasterShipment? @relation(fields: [masterShipmentId], references: [id], onDelete: Cascade)
+
+  @@index([entityType, entityId])
+  @@index([timestamp])
+  @@map("tracking_logs")
+}
+
+enum EntityType {
+  PACKAGE
+  MASTER_SHIPMENT
+}

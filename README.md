@@ -1,70 +1,183 @@
-# Getting Started with Create React App
+# Cargo Tracking Platform
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+A scalable cargo tracking platform for China → Mongolia logistics operations.
 
-## Available Scripts
+## Architecture
 
-In the project directory, you can run:
+This is a **monorepo** built with:
+- **Turborepo** - Build orchestration
+- **pnpm** - Package management with workspaces
 
-### `npm start`
+### Structure
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in your browser.
+```
+cargo/
+├── apps/
+│   ├── frontend/     # React + TypeScript + Vite
+│   └── backend/      # Node.js + Express + TypeScript
+├── packages/
+│   └── shared/       # Shared types, enums, utilities
+├── package.json      # Root workspace config
+├── pnpm-workspace.yaml
+└── turbo.json        # Turborepo config
+```
 
-The page will reload when you make changes.\
-You may also see any lint errors in the console.
+## Getting Started
 
-### `npm test`
+### Prerequisites
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+- Node.js 18+
+- pnpm 8+
+- PostgreSQL 14+
 
-### `npm run build`
+### Installation
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+1. **Install dependencies**
+```bash
+pnpm install
+```
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
+2. **Configure environment**
+```bash
+# Copy env template
+cp .env.example .env
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+# Edit with your values:
+# DATABASE_URL="postgresql://user:password@localhost:5432/cargo"
+# JWT_SECRET="your-super-secret-key"
+```
 
-### `npm run eject`
+3. **Setup database**
+```bash
+# Generate Prisma client & run migrations
+cd apps/backend
+pnpm prisma migrate dev
 
-**Note: this is a one-way operation. Once you `eject`, you can't go back!**
+# Seed with sample data
+pnpm prisma db seed
+```
 
-If you aren't satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
+4. **Start development**
+```bash
+# From root - starts all apps
+pnpm dev
+```
 
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you're on your own.
+### Access
 
-You don't have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn't feel obligated to use this feature. However we understand that this tool wouldn't be useful if you couldn't customize it when you are ready for it.
+- **Frontend**: http://localhost:5173
+- **Backend API**: http://localhost:3001
 
-## Learn More
+### Default Admin User
+- Email: `admin@cargo.mn`
+- Password: `admin123`
 
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
+## Core Features
 
-To learn React, check out the [React documentation](https://reactjs.org/).
+### Package Tracking
+- Users register packages with external courier tracking numbers
+- Packages progress through stages: Registered → In Transit → Delivered
 
-### Code Splitting
+### Master Shipments
+- Admins consolidate packages into truck shipments
+- Package statuses inherit from master shipment status
+- Full tracking timeline with timestamps
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/code-splitting](https://facebook.github.io/create-react-app/docs/code-splitting)
+### Status Flow
 
-### Analyzing the Bundle Size
+**Package Status**:
+```
+REGISTERED → PROCESSING → IN_WAREHOUSE → LOADED → 
+IN_TRANSIT → CUSTOMS → OUT_FOR_DELIVERY → DELIVERED
+```
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size](https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size)
+**Master Shipment Status**:
+```
+PREPARING → LOADING → DEPARTED → IN_TRANSIT → 
+CUSTOMS → ARRIVED → COMPLETED
+```
 
-### Making a Progressive Web App
+### Status Inheritance
+When a master shipment status changes, all assigned packages automatically update:
+- `PREPARING` → packages stay `IN_WAREHOUSE`
+- `LOADING` → packages become `LOADED`
+- `DEPARTED` → packages become `IN_TRANSIT`
+- `CUSTOMS` → packages become `CUSTOMS`
+- `ARRIVED` → packages become `OUT_FOR_DELIVERY`
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app](https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app)
+## Tech Stack
 
-### Advanced Configuration
+### Backend
+- **Express.js** - HTTP framework
+- **Prisma** - Database ORM
+- **PostgreSQL** - Primary database
+- **JWT** - Authentication
+- **Zod** - Request validation
+- **bcryptjs** - Password hashing
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/advanced-configuration](https://facebook.github.io/create-react-app/docs/advanced-configuration)
+### Frontend
+- **React 18** - UI framework
+- **TypeScript** - Type safety
+- **Vite** - Build tool
+- **TailwindCSS** - Styling
+- **React Query** - Server state
+- **Zustand** - Client state
+- **React Router** - Navigation
+- **React Hook Form** - Form handling
 
-### Deployment
+### Shared Package
+- Type definitions
+- Enums for status, roles, routes
+- Status color/label mappings
+- Utility functions
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/deployment](https://facebook.github.io/create-react-app/docs/deployment)
+## API Endpoints
 
-### `npm run build` fails to minify
+### Auth
+- `POST /api/v1/auth/register` - Register user
+- `POST /api/v1/auth/login` - Login
+- `GET /api/v1/auth/me` - Get current user
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
+### Packages (User)
+- `GET /api/v1/packages` - List user packages
+- `POST /api/v1/packages` - Create package
+- `GET /api/v1/packages/:id` - Get package detail
+- `GET /api/v1/packages/:id/timeline` - Get tracking timeline
+
+### Admin
+- `GET /api/v1/admin/stats` - Dashboard statistics
+- `GET /api/v1/admin/packages` - All packages
+- `PATCH /api/v1/admin/packages/:id/status` - Update package status
+- `POST /api/v1/admin/packages/:id/receive` - Mark package received
+- `GET /api/v1/admin/shipments` - All shipments
+- `POST /api/v1/admin/shipments` - Create shipment
+- `PATCH /api/v1/admin/shipments/:id/status` - Update shipment status
+
+## Scripts
+
+```bash
+# Development
+pnpm dev              # Start all apps
+pnpm dev --filter=frontend  # Start only frontend
+pnpm dev --filter=backend   # Start only backend
+
+# Build
+pnpm build            # Build all packages
+
+# Lint
+pnpm lint             # Lint all packages
+
+# Clean
+pnpm clean            # Remove build artifacts
+```
+
+## Contributing
+
+1. Create feature branch from `main`
+2. Make changes
+3. Run `pnpm lint` and `pnpm build`
+4. Submit PR
+
+## License
+
+MIT
