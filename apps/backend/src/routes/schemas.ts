@@ -13,6 +13,7 @@ export const loginSchema = z.object({
 });
 
 export const updateProfileSchema = z.object({
+  name: z.string().min(1).optional(),
   firstName: z.string().min(1).optional(),
   lastName: z.string().min(1).optional(),
   phone: z.string().optional(),

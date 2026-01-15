@@ -21,7 +21,7 @@ export default function AuthLayout() {
           <div className="flex justify-between items-center h-16">
             <Link to="/" className="flex items-center space-x-2">
               <Truck className="w-8 h-8 text-white" />
-              <span className="text-xl font-bold text-white">Cargo Platform</span>
+              <span className="text-xl font-bold text-white">CargoZ</span>
             </Link>
           </div>
         </div>
@@ -31,7 +31,7 @@ export default function AuthLayout() {
       <div className="flex items-center justify-center p-4 min-h-[calc(100vh-64px)]">
         <div className="w-full max-w-md">
           <div className="text-center mb-8">
-            <h1 className="text-3xl font-bold text-white">🚚 Cargo Platform</h1>
+            <h1 className="text-3xl font-bold text-white">🚚 CargoZ</h1>
             <p className="text-primary-200 mt-2">China → Mongolia Logistics</p>
           </div>
           <div className="bg-white rounded-2xl shadow-xl p-8">

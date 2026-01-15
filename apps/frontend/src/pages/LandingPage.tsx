@@ -11,11 +11,13 @@ import {
   ArrowRight,
   Globe,
   Warehouse,
-  Users
+  Users,
+  Search
 } from 'lucide-react';
 import { Button } from '../components/ui/Button';
 import { useLatestAnnouncement } from '../hooks';
 import { Megaphone } from 'lucide-react';
+import { PublicTrackingSearch } from '../components/tracking/PublicTrackingSearch';
 
 const features = [
   {
@@ -79,9 +81,10 @@ export default function LandingPage() {
           <div className="flex justify-between items-center h-16">
             <div className="flex items-center space-x-2">
               <Truck className="w-8 h-8 text-primary-600" />
-              <span className="text-xl font-bold text-gray-900">Cargo Platform</span>
+              <span className="text-xl font-bold text-gray-900">CargoZ</span>
             </div>
             <div className="hidden md:flex items-center space-x-8">
+              <a href="#track" className="text-gray-600 hover:text-primary-600">Бараа хайх</a>
               <a href="#features" className="text-gray-600 hover:text-primary-600">Үйлчилгээ</a>
               <a href="#how-it-works" className="text-gray-600 hover:text-primary-600">Хэрхэн ажилладаг</a>
               <a href="#contact" className="text-gray-600 hover:text-primary-600">Холбоо барих</a>
@@ -205,8 +208,27 @@ export default function LandingPage() {
         </div>
       </section>
 
+      {/* Public Tracking Section */}
+      <section id="track" className="py-16 bg-gray-50">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="text-center mb-10">
+            <div className="inline-flex items-center px-4 py-2 bg-primary-100 rounded-full text-primary-700 text-sm font-medium mb-4">
+              <Search className="w-4 h-4 mr-2" />
+              Бүртгэлгүйгээр шалгах боломжтой
+            </div>
+            <h2 className="text-3xl lg:text-4xl font-bold text-gray-900 mb-4">
+              Бараагаа хайх
+            </h2>
+            <p className="text-xl text-gray-600 max-w-2xl mx-auto">
+              Tracking дугаараа оруулаад барааны байршлыг шууд мэдэх
+            </p>
+          </div>
+          <PublicTrackingSearch />
+        </div>
+      </section>
+
       {/* Features Section */}
-      <section id="features" className="py-20 bg-gray-50">
+      <section id="features" className="py-20 bg-white">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-16">
             <h2 className="text-3xl lg:text-4xl font-bold text-gray-900 mb-4">
@@ -354,7 +376,7 @@ export default function LandingPage() {
             <div className="md:col-span-2">
               <div className="flex items-center space-x-2 mb-4">
                 <Truck className="w-8 h-8 text-white" />
-                <span className="text-xl font-bold text-white">Cargo Platform</span>
+                <span className="text-xl font-bold text-white">CargoZ</span>
               </div>
               <p className="text-primary-100 mb-4">
                 Хятад → Монгол чиглэлийн найдвартай тээврийн үйлчилгээ. 
@@ -378,7 +400,7 @@ export default function LandingPage() {
             </div>
           </div>
           <div className="border-t border-white/10 mt-8 pt-8 text-center">
-            <p className="text-primary-200">&copy; 2026 Cargo Platform. Бүх эрх хуулиар хамгаалагдсан.</p>
+            <p className="text-primary-200">&copy; 2026 CargoZ. Бүх эрх хуулиар хамгаалагдсан.</p>
           </div>
         </div>
       </footer>

@@ -44,7 +44,7 @@ app.use(errorHandler);
 // Start server
 const server = app.listen(config.port, () => {
   console.log(`
-🚀 Cargo Platform API Server
+🚀 CargoZ API Server
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 📡 Server:     http://localhost:${config.port}
 📚 API:        http://localhost:${config.port}/api/v1

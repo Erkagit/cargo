@@ -49,7 +49,7 @@ export function useUpdateProfile() {
   const updateUser = useAuthStore((state) => state.updateUser);
 
   return useMutation({
-    mutationFn: async (input: { firstName?: string; lastName?: string; phone?: string }) => {
+    mutationFn: async (input: { name?: string; firstName?: string; lastName?: string; phone?: string }) => {
       const { data } = await api.patch('/auth/profile', input);
       return data.data;
     },

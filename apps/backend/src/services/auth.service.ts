@@ -96,7 +96,7 @@ export async function getUserById(userId: string): Promise<Omit<User, 'password'
  */
 export async function updateUserProfile(
   userId: string,
-  data: { firstName?: string; lastName?: string; phone?: string }
+  data: { name?: string; firstName?: string; lastName?: string; phone?: string }
 ): Promise<Omit<User, 'password'>> {
   const user = await prisma.user.update({
     where: { id: userId },

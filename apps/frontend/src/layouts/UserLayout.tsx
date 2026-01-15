@@ -50,7 +50,7 @@ export default function UserLayout() {
         )}
       >
         <div className="flex items-center justify-between h-16 px-4 border-b">
-          <span className="text-xl font-bold text-primary-600">🚚 Cargo</span>
+          <span className="text-xl font-bold text-primary-600">🚚 CargoZ</span>
           <button onClick={() => setSidebarOpen(false)}>
             <X className="w-6 h-6 text-gray-400" />
           </button>
@@ -88,7 +88,7 @@ export default function UserLayout() {
       <div className="hidden lg:fixed lg:inset-y-0 lg:flex lg:w-64 lg:flex-col">
         <div className="flex flex-col flex-1 bg-white border-r">
           <div className="flex items-center h-16 px-6 border-b">
-            <span className="text-xl font-bold text-primary-600">🚚 Cargo Platform</span>
+            <span className="text-xl font-bold text-primary-600">🚚 CargoZ</span>
           </div>
           <nav className="flex-1 p-4 space-y-1">
             {navigation.map((item) => (
@@ -149,7 +149,7 @@ export default function UserLayout() {
           <button onClick={() => setSidebarOpen(true)}>
             <Menu className="w-6 h-6 text-gray-600" />
           </button>
-          <span className="ml-4 text-lg font-semibold text-gray-900">Cargo Platform</span>
+          <span className="ml-4 text-lg font-semibold text-gray-900">CargoZ</span>
         </div>
 
         {/* Page content */}

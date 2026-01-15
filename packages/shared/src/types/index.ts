@@ -250,3 +250,26 @@ export interface UpdateAnnouncementInput {
   content?: string;
   isActive?: boolean;
 }
+
+/**
+ * Public Tracking Types (for unauthenticated access)
+ * These types contain NO sensitive user data
+ */
+export interface PublicTrackingEvent {
+  status: string;
+  description?: string;
+  location?: string;
+  timestamp: Date;
+}
+
+export interface PublicTrackingResult {
+  trackingNumber: string;
+  courier: CourierProvider;
+  currentStatus: string;
+  statusCode: PackageStatus;
+  statusDescription: string;
+  lastUpdated: Date;
+  registeredAt: Date;
+  trackingEvents: PublicTrackingEvent[];
+  progress: number; // 0-100 percentage
+}
