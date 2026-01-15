@@ -10,6 +10,7 @@ import {
   Menu,
   X,
   ArrowLeft,
+  Megaphone,
 } from 'lucide-react';
 import { useAuthStore } from '../stores/auth.store';
 
@@ -17,6 +18,7 @@ const navigation = [
   { name: 'Dashboard', href: '/admin/dashboard', icon: LayoutDashboard },
   { name: 'Packages', href: '/admin/packages', icon: Package },
   { name: 'Shipments', href: '/admin/shipments', icon: Truck },
+  { name: 'Announcements', href: '/admin/announcements', icon: Megaphone },
 ];
 
 export default function AdminLayout() {

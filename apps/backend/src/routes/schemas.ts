@@ -3,16 +3,13 @@ import { CourierProvider, PackageStatus, MasterShipmentStatus, ShippingRoute } f
 
 // Auth schemas
 export const registerSchema = z.object({
-  email: z.string().email('Invalid email address'),
-  password: z.string().min(8, 'Password must be at least 8 characters'),
-  firstName: z.string().min(1, 'First name is required'),
-  lastName: z.string().min(1, 'Last name is required'),
-  phone: z.string().optional(),
+  phone: z.string().regex(/^[0-9]{8}$/, '8 оронтой дугаар оруулна уу'),
+  password: z.string().min(6, 'Нууц үг хамгийн багадаа 6 тэмдэгт байх ёстой'),
 });
 
 export const loginSchema = z.object({
-  email: z.string().email('Invalid email address'),
-  password: z.string().min(1, 'Password is required'),
+  phone: z.string().regex(/^[0-9]{8}$/, '8 оронтой дугаар оруулна уу'),
+  password: z.string().min(1, 'Нууц үг оруулна уу'),
 });
 
 export const updateProfileSchema = z.object({
@@ -94,4 +91,17 @@ export const packageFilterSchema = paginationSchema.extend({
 
 export const shipmentFilterSchema = paginationSchema.extend({
   status: z.nativeEnum(MasterShipmentStatus).optional(),
+});
+
+// Announcement schemas
+export const createAnnouncementSchema = z.object({
+  title: z.string().min(1, 'Title is required'),
+  content: z.string().min(1, 'Content is required'),
+  isActive: z.boolean().optional(),
+});
+
+export const updateAnnouncementSchema = z.object({
+  title: z.string().min(1, 'Title is required').optional(),
+  content: z.string().min(1, 'Content is required').optional(),
+  isActive: z.boolean().optional(),
 });

@@ -2,6 +2,7 @@ import { Router, Request, Response } from 'express';
 import authRoutes from './auth.routes.js';
 import packageRoutes from './package.routes.js';
 import adminRoutes from './admin.routes.js';
+import announcementRoutes from './announcement.routes.js';
 
 const router: Router = Router();
 
@@ -18,5 +19,6 @@ router.get('/health', (_req: Request, res: Response) => {
 router.use('/auth', authRoutes);
 router.use('/packages', packageRoutes);
 router.use('/admin', adminRoutes);
+router.use('/announcements', announcementRoutes);
 
 export default router;

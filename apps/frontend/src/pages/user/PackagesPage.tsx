@@ -45,55 +45,62 @@ export default function PackagesPage() {
       </div>
 
       {/* Packages List */}
-      <div className="card">
+      <div className="card shadow-sm border border-gray-100 overflow-hidden">
         {packages?.length === 0 ? (
           <EmptyState
             title={searchQuery ? 'No packages found' : 'No packages yet'}
             description={
               searchQuery
-                ? 'Try a different tracking number'
-                : 'Add your first package to start tracking'
+                ? 'Try a different tracking number or check your spelling'
+                : 'Add your first package to start tracking shipments from China'
             }
-            icon={<Package className="w-8 h-8 text-gray-400" />}
             action={
-              !searchQuery && (
-                <Link to="/packages/new">
-                  <Button size="sm">Add Package</Button>
-                </Link>
-              )
+              !searchQuery
+                ? {
+                    label: "Add Package",
+                    href: "/packages/new",
+                  }
+                : undefined
             }
           />
         ) : (
-          <div className="divide-y">
+          <div className="divide-y divide-gray-100">
             {packages?.map((pkg: PackageType) => (
               <Link
                 key={pkg.id}
                 to={`/packages/${pkg.id}`}
-                className="block p-4 hover:bg-gray-50 transition-colors"
+                className="group block p-4 hover:bg-gray-50 transition-all duration-200"
               >
                 <div className="flex items-center justify-between">
                   <div className="flex items-center space-x-4">
-                    <div className="w-12 h-12 bg-primary-100 rounded-lg flex items-center justify-center">
-                      <Package className="w-6 h-6 text-primary-600" />
+                    <div className="w-12 h-12 bg-gray-50 group-hover:bg-white rounded-xl flex items-center justify-center border border-gray-100 group-hover:border-gray-200 transition-colors">
+                      <Package className="w-6 h-6 text-primary-600 group-hover:scale-110 transition-transform duration-200" />
                     </div>
                     <div>
-                      <p className="font-medium text-gray-900">
+                      <h3 className="font-semibold text-gray-900 group-hover:text-primary-700 transition-colors">
                         {pkg.externalTrackingNumber}
-                      </p>
-                      <p className="text-sm text-gray-500">
-                        {COURIER_LABELS[pkg.courier as CourierProvider]}
-                      </p>
-                      {pkg.description && (
-                        <p className="text-sm text-gray-400 truncate max-w-xs">
-                          {pkg.description}
-                        </p>
-                      )}
+                      </h3>
+                      <div className="flex items-center gap-2 mt-0.5">
+                        <span className="text-sm font-medium text-gray-600 bg-gray-100 px-2 py-0.5 rounded">
+                          {COURIER_LABELS[pkg.courier as CourierProvider]}
+                        </span>
+                        {pkg.description && (
+                          <span className="text-sm text-gray-400 truncate max-w-[200px] border-l pl-2 border-gray-200">
+                            {pkg.description}
+                          </span>
+                        )}
+                      </div>
                     </div>
                   </div>
                   <div className="flex flex-col items-end gap-2">
                     <StatusBadge status={pkg.status as PackageStatus} size="sm" />
-                    <span className="text-xs text-gray-400">
-                      {new Date(pkg.createdAt).toLocaleDateString()}
+                    <span className="text-xs text-gray-400 font-mono">
+                      {new Date(pkg.createdAt).toLocaleDateString(undefined, {
+                        month: 'short',
+                        day: 'numeric',
+                        hour: '2-digit',
+                        minute: '2-digit'
+                      })}
                     </span>
                   </div>
                 </div>

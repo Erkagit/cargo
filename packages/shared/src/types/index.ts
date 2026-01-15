@@ -12,10 +12,10 @@ import {
  */
 export interface User {
   id: string;
-  email: string;
-  phone?: string;
-  firstName: string;
-  lastName: string;
+  email?: string;
+  phone: string;
+  firstName?: string;
+  lastName?: string;
   role: UserRole;
   isActive: boolean;
   createdAt: Date;
@@ -23,15 +23,12 @@ export interface User {
 }
 
 export interface UserCreateInput {
-  email: string;
+  phone: string;
   password: string;
-  phone?: string;
-  firstName: string;
-  lastName: string;
 }
 
 export interface UserLoginInput {
-  email: string;
+  phone: string;
   password: string;
 }
 
@@ -228,4 +225,28 @@ export interface BulkUpdateResult {
   updatedCount: number;
   failedIds: string[];
   errors?: string[];
+}
+
+/**
+ * Announcement Type
+ */
+export interface Announcement {
+  id: string;
+  title: string;
+  content: string;
+  isActive: boolean;
+  createdAt: string | Date;
+  updatedAt: string | Date;
+}
+
+export interface CreateAnnouncementInput {
+  title: string;
+  content: string;
+  isActive?: boolean;
+}
+
+export interface UpdateAnnouncementInput {
+  title?: string;
+  content?: string;
+  isActive?: boolean;
 }

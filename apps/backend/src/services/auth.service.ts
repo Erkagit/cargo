@@ -18,11 +18,11 @@ const SALT_ROUNDS = 12;
 export async function registerUser(input: UserCreateInput): Promise<AuthResponse> {
   // Check if user exists
   const existingUser = await prisma.user.findUnique({
-    where: { email: input.email.toLowerCase() },
+    where: { phone: input.phone },
   });
 
   if (existingUser) {
-    throw new ConflictError('Email already registered');
+    throw new ConflictError('Энэ утасны дугаар бүртгэлтэй байна');
   }
 
   // Hash password
@@ -31,11 +31,8 @@ export async function registerUser(input: UserCreateInput): Promise<AuthResponse
   // Create user
   const user = await prisma.user.create({
     data: {
-      email: input.email.toLowerCase(),
-      password: hashedPassword,
-      firstName: input.firstName,
-      lastName: input.lastName,
       phone: input.phone,
+      password: hashedPassword,
       role: UserRole.USER,
     },
   });
@@ -54,21 +51,21 @@ export async function registerUser(input: UserCreateInput): Promise<AuthResponse
  */
 export async function loginUser(input: UserLoginInput): Promise<AuthResponse> {
   const user = await prisma.user.findUnique({
-    where: { email: input.email.toLowerCase() },
+    where: { phone: input.phone },
   });
 
   if (!user) {
-    throw new UnauthorizedError('Invalid email or password');
+    throw new UnauthorizedError('Утасны дугаар эсвэл нууц үг буруу байна');
   }
 
   if (!user.isActive) {
-    throw new UnauthorizedError('Account is disabled');
+    throw new UnauthorizedError('Бүртгэл идэвхгүй байна');
   }
 
   const isValidPassword = await bcrypt.compare(input.password, user.password);
 
   if (!isValidPassword) {
-    throw new UnauthorizedError('Invalid email or password');
+    throw new UnauthorizedError('Утасны дугаар эсвэл нууц үг буруу байна');
   }
 
   const token = generateToken(user);

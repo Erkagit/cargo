@@ -10,35 +10,33 @@ async function main() {
   const hashedPassword = await bcrypt.hash('admin123', 12);
   
   const admin = await prisma.user.upsert({
-    where: { email: 'admin@cargo.mn' },
+    where: { phone: '99001122' },
     update: {},
     create: {
-      email: 'admin@cargo.mn',
+      phone: '99001122',
       password: hashedPassword,
       firstName: 'Admin',
       lastName: 'User',
       role: 'ADMIN',
-      phone: '+97699001122',
     },
   });
-  console.log('✅ Admin user created:', admin.email);
+  console.log('✅ Admin user created:', admin.phone);
 
   // Create test user
   const testUserPassword = await bcrypt.hash('user123', 12);
   
   const testUser = await prisma.user.upsert({
-    where: { email: 'test@example.com' },
+    where: { phone: '99112233' },
     update: {},
     create: {
-      email: 'test@example.com',
+      phone: '99112233',
       password: testUserPassword,
       firstName: 'Test',
       lastName: 'User',
       role: 'USER',
-      phone: '+97699112233',
     },
   });
-  console.log('✅ Test user created:', testUser.email);
+  console.log('✅ Test user created:', testUser.phone);
 
   // Create sample master shipment
   const masterShipment = await prisma.masterShipment.upsert({

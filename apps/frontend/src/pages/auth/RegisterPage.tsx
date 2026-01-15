@@ -6,12 +6,9 @@ import { Button } from '../../components/ui/Button';
 import { useRegister } from '../../hooks/useAuth';
 
 interface RegisterFormData {
-  email: string;
+  phone: string;
   password: string;
   confirmPassword: string;
-  firstName: string;
-  lastName: string;
-  phone?: string;
 }
 
 export default function RegisterPage() {
@@ -30,91 +27,60 @@ export default function RegisterPage() {
   const onSubmit = async (data: RegisterFormData) => {
     try {
       await registerMutation.mutateAsync({
-        email: data.email,
-        password: data.password,
-        firstName: data.firstName,
-        lastName: data.lastName,
         phone: data.phone,
+        password: data.password,
       });
-      toast.success('Registration successful!');
+      toast.success('Бүртгэл амжилттай!');
       navigate('/dashboard');
     } catch (error: any) {
-      toast.error(error.response?.data?.error || 'Registration failed');
+      toast.error(error.response?.data?.error || 'Бүртгэл амжилтгүй');
     }
   };
 
   return (
     <div>
       <h2 className="text-2xl font-bold text-gray-900 text-center mb-6">
-        Create your account
+        Бүртгүүлэх
       </h2>
 
       <form onSubmit={handleSubmit(onSubmit)} className="space-y-4">
-        <div className="grid grid-cols-2 gap-4">
-          <Input
-            label="First Name"
-            placeholder="John"
-            error={errors.firstName?.message}
-            {...register('firstName', {
-              required: 'First name is required',
-            })}
-          />
-
-          <Input
-            label="Last Name"
-            placeholder="Doe"
-            error={errors.lastName?.message}
-            {...register('lastName', {
-              required: 'Last name is required',
-            })}
-          />
-        </div>
-
         <Input
-          label="Email"
-          type="email"
-          placeholder="you@example.com"
-          error={errors.email?.message}
-          {...register('email', {
-            required: 'Email is required',
+          label="Утасны дугаар"
+          type="tel"
+          placeholder="99001122"
+          error={errors.phone?.message}
+          {...register('phone', {
+            required: 'Утасны дугаар оруулна уу',
             pattern: {
-              value: /^[^\s@]+@[^\s@]+\.[^\s@]+$/,
-              message: 'Invalid email address',
+              value: /^[0-9]{8}$/,
+              message: '8 оронтой дугаар оруулна уу',
             },
           })}
         />
 
         <Input
-          label="Phone (optional)"
-          type="tel"
-          placeholder="+976 99001122"
-          error={errors.phone?.message}
-          {...register('phone')}
-        />
-
-        <Input
-          label="Password"
+          label="Нууц үг"
           type="password"
           placeholder="••••••••"
           error={errors.password?.message}
           {...register('password', {
-            required: 'Password is required',
+            required: 'Нууц үг оруулна уу',
             minLength: {
-              value: 8,
-              message: 'Password must be at least 8 characters',
+              value: 6,
+              message: 'Нууц үг хамгийн багадаа 6 тэмдэгт байх ёстой',
             },
           })}
         />
 
         <Input
-          label="Confirm Password"
+          label="Нууц үг давтах"
           type="password"
           placeholder="••••••••"
           error={errors.confirmPassword?.message}
           {...register('confirmPassword', {
-            required: 'Please confirm your password',
+            required: 'Нууц үгээ давтан оруулна уу',
             validate: (value) =>
-              value === password || 'Passwords do not match',
+              value === password || 'Нууц үг таарахгүй байна',
           })}
         />
 
@@ -123,14 +89,14 @@ export default function RegisterPage() {
           className="w-full"
           isLoading={registerMutation.isPending}
         >
-          Create account
+          Бүртгүүлэх
         </Button>
       </form>
 
       <p className="mt-6 text-center text-sm text-gray-500">
-        Already have an account?{' '}
+        Бүртгэлтэй юу?{' '}
         <Link to="/login" className="text-primary-600 hover:text-primary-500 font-medium">
-          Sign in
+          Нэвтрэх
         </Link>
       </p>
     </div>
